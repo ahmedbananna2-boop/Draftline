@@ -1,0 +1,14 @@
+{
+  "appId": "com.draftline.studio",
+  "appName": "Draftline",
+  "webDir": "dist",
+  "backgroundColor": "#070a0f",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

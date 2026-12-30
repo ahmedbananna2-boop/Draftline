@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Spell check — underline mirror, suggestion popover, settings switch
+   ========================================================================== */
+
+.auto-textarea-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.block > .auto-textarea-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.auto-textarea-wrap > textarea {
+  position: relative;
+  z-index: 1;
+}
+
+.auto-textarea-mirror {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: transparent;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  overflow: hidden;
+  resize: none;
+}
+
+.spell-mark {
+  color: transparent;
+  background: transparent;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--danger);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+
+.spell-popover {
+  position: fixed;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface-2) 94%, var(--bg));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.spell-popover-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0.35rem 0.05rem;
+}
+
+.spell-word {
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--danger);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.spell-popover-label {
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.spell-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.spell-suggestion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.42rem 0.65rem;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--text);
+  background: transparent;
+}
+
+.spell-suggestion:hover,
+.spell-suggestion:active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.spell-empty {
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.spell-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--border);
+}
+
+.spell-action {
+  min-height: 38px;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.spell-action:hover,
+.spell-action:active {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* Settings switch ---------------------------------------------------------- */
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.setting-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.setting-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.setting-sub {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-3);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.switch.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch.is-on .switch-thumb {
+  transform: translateX(20px);
+  background: var(--accent-ink);
+}
+
+.setting-note {
+  margin: 0.55rem 0.2rem 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--text-faint);
+  overflow-wrap: anywhere;
+}

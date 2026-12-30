@@ -1,0 +1,10 @@
+appId: com.draftline
+directories:
+  output: release
+files:
+  - electron/**
+  - dist/**
+win:
+  target: portable
+linux:
+  target: AppImage
