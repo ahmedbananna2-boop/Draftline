@@ -13,15 +13,15 @@ Draftline is a local-first story studio for every kind of writer. It runs on And
 
 ## Download
 
-Artifacts are written to `release/`:
+Installable builds are attached to the [latest GitHub release](https://github.com/ahmedbananna2-boop/Draftline/releases/latest):
 
-| Platform | Artifact | How |
+| Platform | Download | How to use |
 | --- | --- | --- |
-| Android | `release/draftline-debug.apk` (+ `.sha256`) | `pnpm android:apk` |
-| Windows | `release/Draftline-0.1.0-portable.zip` | `pnpm desktop:pack` (win target: portable) |
-| Linux | `release/Draftline-0.1.0-linux.tar.gz` | `pnpm desktop:pack` (linux target: AppImage; on this machine the unpacked build was shipped instead) |
+| Android | [draftline-debug.apk](https://github.com/ahmedbananna2-boop/Draftline/releases/download/v0.1.0/draftline-debug.apk) | Install the APK on your device (allow install from unknown sources). |
+| Windows | [Draftline-0.1.0-portable.zip](https://github.com/ahmedbananna2-boop/Draftline/releases/download/v0.1.0/Draftline-0.1.0-portable.zip) | Unzip anywhere and run `Draftline.exe`. |
+| Linux | [Draftline-0.1.0-linux.tar.gz](https://github.com/ahmedbananna2-boop/Draftline/releases/download/v0.1.0/Draftline-0.1.0-linux.tar.gz) | Extract and run `linux-unpacked/draftline`. |
 
-`electron-builder.yml` configures `win.target: portable` and `linux.target: AppImage`, so a real run of `pnpm desktop:pack` produces a Windows portable zip and a Linux AppImage.
+Local builds go to `release/`: Android via `pnpm android:apk`, and desktop builds via `pnpm desktop:pack` (which uses `electron-builder.yml`: `win.target: portable`, `linux.target: AppImage`).
 
 ## Development
 
